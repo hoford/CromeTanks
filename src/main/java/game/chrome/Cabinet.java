@@ -89,7 +89,7 @@ final class Cabinet {
   key("Train cam",192,307,305,B);
   }
   key("Arcade",181,95,242,0xff1c324d);
-  txt(names[g.id],800,105,63,W);
+  if(g.id!=3)txt(names[g.id],800,105,63,W);
   txt("STAGE   0"+(g.l+1)+"   /   05"+(me==0?"  ▾":""),1375,102,33,S);
   txt(a.connected?"PLAYER  "+who(me):g.id<=6?"SOLO":"SOLO   /   CPU",221,484,35,tone(me));
   for(int i=0;i<3;i++)txt(g.id==4&&!a.connected&&i==0?"Read decoder.":help[g.id][i],221,540+i*47,36,W);
@@ -143,7 +143,7 @@ final class Cabinet {
    return;
   }
   key("Arcade",181,95,242,0xff1c324d);
-  txt("TWIN   /   TREADS",800,92,53,W);
+
   txt("STAGE   0"+(g.l+1)+"   /   05"+(me==0?"  ▾":""),1375,102,33,S);
   key("Robot cam",217,294,298,0xff254256);
   txt(a.connected?"PLAYER  "+who(me):"SOLO",218,443,37,color);
@@ -194,7 +194,7 @@ final class Cabinet {
  void signal(){
   int n=g.dials();
   key("Arcade",181,79,242,0xff1c324d);
-  txt("D E E P   /   S I G N A L",800,102,51,W);
+
   txt("STAGE   0"+(g.l+1)+"   /   05"+(me==0?"  ▾":""),1375,102,33,S);
   txt("RX",205,370,23,D);
   txt(a.connected?"PLAYER  "+who(me):"SOLO",205,547,38,tone(me));
@@ -236,8 +236,7 @@ final class Cabinet {
   txt("Tap a stack.",195,500,35,W);
   txt("Match both",195,551,35,W);
   txt("targets.",195,598,35,W);
-  rect(568,32,464,101,28,0xe009192e);
-  txt("S P A N   /   L A B",800,99,45,W);
+
   rect(1180,33,380,108,26,0xe009192e);
   txt("STAGE   0"+(g.l+1)+"   /   05"+(me==0?"  ▾":""),1370,100,34,S);
   for(int i=0;i<n;i++){

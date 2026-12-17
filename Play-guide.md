@@ -6,6 +6,10 @@ The Pixel XL and Beam Pro are already paired. Open **Crome Arcade** on each. For
 
 ## Together
 
+**Time and best** appear above the board. The clock starts when the stage opens, continues during inspection or a break, and stops on the winning move. Reset, replay or restart a stage for a fresh attempt. Only completed stages can set a record. A dash means you have no record yet.
+
+The stage picker shows your best times across all five stages for the current mode. Solo and Bluetooth records are separate. Both phones use the host’s finish time and each keeps its own local best. Install the updated arcade on both phones before connecting.
+
 | Game | First move | What to watch |
 |---|---|---|
 | Prism Works | Tap the first mirror to send light upward. Your partner turns the next one. | Route the cyan beam to the violet crystal. A and B own different mirrors. |

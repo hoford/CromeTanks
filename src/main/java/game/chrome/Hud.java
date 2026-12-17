@@ -25,9 +25,19 @@ final class Hud extends View {
   c=canvas;w=getWidth();h=getHeight();
   if(a.inspect){button("Back",.035f,.05f,.17f,.19f,ink);return;}
   if(a.game==0){lobby();return;}
-  if(a.game==2){prism();return;}
+  if(SolveClock.timed(a.game)){
+   if(a.game==2)prism();else cabinet.draw();
+   solveHeader();
+   return;
+  }
   if(a.game>=3){cabinet.draw();return;}
   tanks();
+ }
+ void solveHeader(){
+  boolean close=a.game==3&&a.world.railway.follow||a.game==5&&a.world.span.inspect||a.game==6&&a.world.treads.inspect;
+  if(a.game==5||close)box(.315f,.008f,.685f,.138f,0xe009192e);
+  text(Games.names[a.game],.5f,.062f,.048f,white,true);
+  text(a.timer.label(),.5f,.119f,.036f,a.timer.improved()?amber:mint,true);
  }
  final int[] coop={2,3,4,5,6},versus={1,7,8,9,10};
  final Typeface brand=Typeface.create("sans-serif-black",Typeface.ITALIC);
@@ -135,7 +145,7 @@ final class Hud extends View {
    text(i%2==0?"A":"B",bx/w,by/h+.012f,.034f,ink,true);
   }
   button("Arcade",.025f,.045f,.16f,.181f,0xff192b46);
-  text("P R I S M    /    W O R K S",.5f,.092f,.046f,white,true);
+
   text("BOARD   0"+(a.level+1)+"   /   05"+(a.side==0?"  ▾":""),.035f,.37f,.036f,sub,false);
   for(int i=0;i<5;i++)box(.035f+i*.032f,.4f,.061f+i*.032f,.409f,i<=a.level?mint:0xff263857);
   text(a.connected?(a.side==0?"You own A":"You own B"):"You own A + B",.035f,.51f,.053f,a.side==0?mint:amber,false);

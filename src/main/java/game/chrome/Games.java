@@ -156,6 +156,7 @@ final class Games {
   else if(!duo&&s[TURN]==1)reef(1,best(1));
  }
  // Aiming uses a 1000 x 1000 field. A shot is one packed coordinate pair.
+ static final int[] GUARD_X={490,600,370,650},GUARD_Y={500,340,675,690};
  static final int[] ORBIT_X={480,680,290};
  static final int[] ORBIT_Y={480,690,250};
  static final int[] GATE_Y={0,-150,180,-215,190};
@@ -164,8 +165,8 @@ final class Games {
  int rounds(){return id==7?3:2+l;}
  int distance(int x,int y){return (int)hypot(x-targetX(),y-targetY());}
  int rocks(){return id==7?l:min(l,3);}
- int rockX(int i){return id==7?new int[]{490,600,370,650}[i]:ORBIT_X[i];}
- int rockY(int i){return id==7?new int[]{500,340,675,690}[i]:ORBIT_Y[i];}
+ int rockX(int i){return id==7?GUARD_X[i]:ORBIT_X[i];}
+ int rockY(int i){return id==7?GUARD_Y[i]:ORBIT_Y[i];}
  static int pack(int x,int y){return (x<<10)|y;}
  int predict(int p,int aim,int[] trace){
   int x0=id==7?90:s[30+p*2],y0=id==7?500:s[31+p*2];

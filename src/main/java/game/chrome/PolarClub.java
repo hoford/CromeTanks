@@ -23,6 +23,7 @@ final class PolarClub {
  final int[] trace=new int[61];
  int width,height,epoch=-1,count,stop;
  long launch;
+ boolean settled,ready;
 
  PolarClub(World world,AssetManager files){
   this.files=files;w=world;
@@ -81,7 +82,10 @@ final class PolarClub {
  void draw(long now,Games game,int round,int player){
   if(w.swap==null||height==0)return;
   int[] s=game.s;
-  if(epoch!=round||count!=s[20]){
+  boolean fresh=epoch!=round||count!=s[20];
+  if(fresh){
+   settled=false;ready=false;
+   hide(stones[1-player][8]);
    epoch=round;count=s[20];launch=now;stop=60;
    if(count>0){
     game.predictFrom(s[41],s[40],trace);
@@ -94,8 +98,10 @@ final class PolarClub {
    }
   }
   float frame=min(60,(now-launch)/17500000f);
-  for(int i=0;i<6;i++){
-   if(i>=count){remove(i%2,i/2);continue;}
+  // Only the thrown stone and stones it hit need new transforms during a slide.
+  if(fresh)for(int i=count;i<6;i++)remove(i%2,i/2);
+  for(int i=0;!settled&&i<count;i++){
+   if(!fresh&&i!=count-1&&s[50+i]==0)continue;
    int a=s[i],b=a;
    float f=0,spin=0;
    if(i==count-1){
@@ -110,11 +116,15 @@ final class PolarClub {
    }
    stone(i%2,i/2,(a>>10)*(1-f)+(b>>10)*f,(a&1023)*(1-f)+(b&1023)*f,spin+23*i);
   }
-  for(int team=0;team<2;team++){
-   if(team==s[Games.TURN]&&count<6&&(count==0||frame>12))stone(team,3,90,500,0);
-   else remove(team,3);
+  settled=frame>=60;
+  boolean showNext=count<6&&(count==0||frame>12);
+  if(fresh||showNext!=ready){
+   ready=showNext;
+   for(int team=0;team<2;team++){
+    if(ready&&team==s[Games.TURN])stone(team,3,90,500,0);
+    else remove(team,3);
+   }
   }
-  hide(stones[1-player][8]);
   Matrix.setIdentityM(matrix,0);
   Matrix.translateM(matrix,0,-579,0,-105);
   Matrix.rotateM(matrix,0,-25,1,0,0);

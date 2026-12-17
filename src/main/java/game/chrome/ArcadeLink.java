@@ -8,12 +8,14 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 /** One secure, ordered RFCOMM session for all games. Only the host simulates. */
 final class ArcadeLink extends Thread {
  static final UUID SERVICE=UUID.fromString("ac126221-9891-4ace-b253-a959cca74162");
- static final int VERSION=0x43415203;
+ static final int VERSION=0x43415204;
  static final class Frame {
   final int game,round,level,bits;
+  final long elapsed;
   final float[] tank;
   final int[] board;
-  Frame(int game,int round,int level,int bits,float[] tank,int[] cells){
+  Frame(int game,int round,int level,int bits,float[] tank,int[] cells,long elapsed){
+   this.elapsed=elapsed;
    board=game>=3?cells.clone():null;
    if(game==8&&board[2]>=0)board[2]=-2;
    this.game=game;this.round=round;this.level=level;this.bits=bits;this.tank=tank.clone();
@@ -21,6 +23,8 @@ final class ArcadeLink extends Thread {
   Frame(DataInputStream in)throws IOException{
    game=in.readUnsignedByte();round=in.readInt();level=in.readUnsignedByte();bits=in.readInt();
    if(game>10||level>=Prism.paths.length)throw new IOException("Invalid game");
+   elapsed=SolveClock.timed(game)?in.readLong():0;
+   if(elapsed<0)throw new IOException("Invalid solve time");
    tank=new float[18];
    board=game>=3?new int[Games.SIZE]:null;
    if(board!=null)for(int i=0;i<board.length;i++)board[i]=in.readInt();
@@ -28,6 +32,7 @@ final class ArcadeLink extends Thread {
   }
   void write(DataOutputStream out)throws IOException{
    out.writeByte(game);out.writeInt(round);out.writeByte(level);out.writeInt(bits);
+   if(SolveClock.timed(game))out.writeLong(elapsed);
    if(board!=null)for(int v:board)out.writeInt(v);
    if(game==1)for(float f:tank)out.writeFloat(f);
   }
@@ -84,7 +89,7 @@ final class ArcadeLink extends Thread {
    }
   }catch(Exception ex){
    android.util.Log.w("CromeArcade","Session ended",ex);
-   post(()->app.fail("Connection ended. Host again and rejoin."));
+   post(()->app.fail("Version mismatch".equals(ex.getMessage())?"Update Crome Arcade on both devices.":"Connection ended. Host again and rejoin."));
   }finally{stopLink();}
  }
 }
